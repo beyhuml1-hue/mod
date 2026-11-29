@@ -21,13 +21,15 @@
 <section class="box" style="margin-top:29px;min-height:0"><h3><span class="box-icon">↓</span>Installation Instructions</h3><ol style="padding-left:20px;line-height:1.9;margin:0"><li>Install Fabric for Minecraft 26.2.</li><li>Download Auto Gamble (.jar).</li><li>Open your Minecraft mods folder (<code>%appdata%\\.minecraft\\mods</code> on Windows).</li><li>Place the JAR file inside the mods folder.</li><li>Launch Minecraft 26.2 using Fabric.</li><li>Press <strong>M</strong> in-game to open the mod menu.</li></ol></section><div class="details"><section class="box"><h3><span class="box-icon">✓</span>Features</h3><ul class="features"><li>3 Different Games</li><li>Auto Pay</li><li>Auto Gamble</li><li>Auctions</li></ul></section><section class="box"><h3><span class="box-icon">ⓘ</span>Information</h3><dl class="info"><div><dt>File Size</dt><dd>128.5 KiB</dd></div><div><dt>Mod Loader</dt><dd>Fabric</dd></div><div><dt>File Type</dt><dd>.jar</dd></div><div><dt>Minecraft Version</dt><dd>26.2</dd></div></dl><p class="notice">Compatibility and file safety have not been independently verified. Follow the server rules and only install mods you trust.</p></section></div></dialog>
 <dialog id="faq" class="faq" aria-labelledby="faq-title"><button class="close" data-close aria-label="Close">×</button><h2 id="faq-title">Frequently Asked Questions</h2><details><summary>How do I install the mod?</summary><p>Install Fabric for Minecraft 26.2, download the JAR, place it in your Minecraft mods folder, launch the Fabric 26.2 profile and press M in-game to open the menu.</p></details><details><summary>What features does Auto Gamble include?</summary><p>Three different games, Auto Pay, Auto Gamble and Auctions.</p></details><details><summary>Which Minecraft version is supported?</summary><p>Minecraft 26.2 with Fabric, as specified by the publisher.</p></details></dialog>
 <script>
-const download=document.getElementById('download'),note=document.getElementById('download-note');
-const jarPaths=['downloads/auto-gamble.jar','auto-gamble.jar','Pay-Games-Fabric (3) (3)(1).jar','Pay-Games-Fabric (3) (3).jar'];
-async function checkDownload(){for(const path of jarPaths){try{const url=new URL(path,location.href);const r=await fetch(url,{method:'HEAD',cache:'no-store'});if(!r.ok||r.headers.get('content-type')?.includes('text/html'))continue;download.href=url.href;download.removeAttribute('aria-disabled');note.textContent='JAR file · Fabric 26.2';return;}catch{}}download.setAttribute('aria-disabled','true');note.textContent='Download not available yet.';}
-const preview=document.getElementById('game-preview');if(preview){const paths=['assets/auto-gamble-preview.png','auto-gamble-preview.png','image(20261129-012437).png'];let i=0;const next=()=>{if(++i<paths.length){preview.src=paths[i];}else{preview.hidden=true;document.getElementById('preview-note').hidden=false;}};preview.addEventListener('error',next);if(preview.complete&&!preview.naturalWidth)next();}
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.open);d.showModal();if(d.id==='mod')checkDownload();}));
+const preview = document.getElementById('game-preview');
+function showPreviewError() {
+  preview.hidden = true;
+  document.getElementById('preview-note').hidden = false;
+}
+preview.addEventListener('error', showPreviewError);
+if (preview.complete && !preview.naturalWidth) showPreviewError();
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.open);d.showModal();}));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
-download.addEventListener('click',async e=>{e.preventDefault();await checkDownload();if(download.getAttribute('aria-disabled')==='true')return;const a=document.createElement('a');a.href=download.href;a.download=download.download;a.click();});
 </script>
 </body></html>
